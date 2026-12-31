@@ -1,35 +1,54 @@
-# Dana Desa Jawa Barat 2024: Apakah Dana yang Lebih Besar Berarti Desa Lebih Sejahtera?
+# Dana Desa Jawa Barat 2024 — Dashboard Power BI
 
-## Pertanyaan
-Apakah dana desa yang lebih besar berarti desa lebih sejahtera? Studi ini menguji hubungan antara pagu Dana Desa dan tingkat kemiskinan di 19 kabupaten/kota penerima Dana Desa di Jawa Barat pada 2024.
+Dashboard interaktif untuk menjawab satu pertanyaan: **apakah Dana Desa yang lebih besar berarti kemiskinan yang lebih rendah?**
 
-## Data
-- Pagu dan realisasi Dana Desa 2024: DJPK Portal Data SIKD, Kementerian Keuangan
-- Tingkat kemiskinan 2024: BPS, Data dan Informasi Kemiskinan Kabupaten/Kota 2024 (Katalog 3205014, Susenas Maret 2024), Tabel 2
-- Cakupan: 19 pemda penerima (18 kabupaten + Kota Banjar), level kabupaten/kota, tahun 2024
+Analisis mencakup 19 kabupaten/kota penerima Dana Desa di Jawa Barat pada tahun 2024 (18 kabupaten dan Kota Banjar), menggabungkan data pagu dan realisasi Dana Desa dari DJPK Kementerian Keuangan dengan data tingkat kemiskinan dari BPS.
 
-## Temuan utama
-1. Penyaluran hampir sempurna. Dari total pagu Rp6,33 triliun, 99,91% sudah tersalurkan.
-2. Dana terkonsentrasi. 10 kabupaten teratas menerima Rp4,34 triliun (68,6% dari total), dan Kab. Bogor sendiri menerima Rp610,67 M atau hampir sepersepuluh dari seluruh Dana Desa Jawa Barat.
-3. Dana besar tidak selalu berarti miskin rendah. Kuadran kanan atas scatter terisi: beberapa kabupaten dengan dana di atas rata-rata justru punya kemiskinan di atas rata-rata, seperti Indramayu yang tertinggi kemiskinannya (11,93%) meski dananya di atas rata-rata.
+## Temuan Utama
 
-## Tampilan dashboard
-### Overview
-<img width="1446" height="788" alt="Overview" src="https://github.com/user-attachments/assets/b78a8648-fb5b-4297-8e6e-cd1c7387e447" />
+**1. Dana terkonsentrasi, penyaluran hampir sempurna.**
+Total Dana Desa Jawa Barat 2024 sebesar Rp6.331,12 miliar dan 99,91% sudah tersalurkan. Sepuluh kabupaten teratas menerima Rp4,34 triliun (68,6% dari total), dan Kab. Bogor sendiri menerima Rp610,67 miliar atau hampir sepersepuluh dari seluruh dana.
+*Recommended action:* DPMD Provinsi Jawa Barat memprioritaskan pendampingan dan evaluasi penyaluran di Kab. Subang dan Kab. Bogor, dua wilayah dengan realisasi terendah (99,52% dan 99,55%) yang menyisakan dana tertahan sekitar Rp1,36 miliar dan Rp2,73 miliar, agar sisa itu tidak terulang pada tahun berikutnya.
 
-### Dana vs Kemiskinan
-<img width="1442" height="781" alt="Dana vs Kemiskinan" src="https://github.com/user-attachments/assets/4b1cf1e4-a788-4061-bf50-e92d222e86b8" />
+**2. Dana yang lebih besar tidak selalu berarti kemiskinan yang lebih rendah.**
+Indramayu, Kuningan, dan Cirebon menerima dana di atas rata-rata tetapi tingkat kemiskinannya juga di atas rata-rata. Indramayu tertinggi dengan 11,93%, sementara Kab. Bekasi terendah dengan 4,80%. Rata-rata kemiskinan 19 wilayah adalah 8,84%.
+*Recommended action:* Bappeda dan Dinas Sosial Provinsi Jawa Barat memprioritaskan program pengentasan kemiskinan terpadu di Indramayu, Kuningan, dan Cirebon, dengan penurunan persentase penduduk miskin sebagai indikator keberhasilan.
 
-### Peringkat & Outlier
-<img width="1441" height="781" alt="Peringkat   Outlier" src="https://github.com/user-attachments/assets/c0b8e3b1-c054-4af3-89dc-a464538b8a61" />
+**3. Ringkasan prioritas keputusan.**
+Prioritas pendampingan penyaluran: Kab. Subang dan Kab. Bogor. Prioritas evaluasi kemiskinan: Indramayu, Kuningan, dan Cirebon. Prioritas pengawasan: Kab. Bogor sebagai penerima terbesar (Rp610,67 miliar). Sebanyak 13 dari 19 wilayah mencapai realisasi 100%.
 
-## Tools
-Power BI Desktop (Power Query, DAX, data modeling), Excel
+## Tampilan Dashboard
 
-## File
-- Dana_Desa_Jabar_2024.pbix: file dashboard Power BI
-- Dana_Desa_Jabar_2024.xlsx: data pagu, realisasi, dan kemiskinan per kabupaten/kota
-- Dana_Desa_Jabar_2024.pdf: export PDF dashboard
+### Halaman 1 — Overview
+! [Overview](screenshots/01-overview.png)
 
-## Cara membuka
-Buka file .pbix dengan Power BI Desktop (gratis, unduh di situs Microsoft). Tidak perlu akun Power BI.
+### Halaman 2 — Dana vs Kemiskinan
+! [Dana vs Kemiskinan](screenshots/02-dana-vs-kemiskinan.png)
+
+### Halaman 3 — Peringkat dan Ringkasan Keputusan
+! [Peringkat](screenshots/03-peringkat.png)
+
+## Sumber Data
+
+- **DJPK Kementerian Keuangan**, Portal Data SIKD: pagu dan realisasi Dana Desa per kabupaten/kota, tahun 2024.
+- **BPS**, *Data dan Informasi Kemiskinan Kabupaten/Kota Tahun 2024* (Katalog 3205014), berdasarkan Susenas Maret 2024: persentase dan jumlah penduduk miskin per kabupaten/kota.
+
+## Tools dan Metode
+
+- **Excel** untuk pengumpulan dan pembersihan data awal.
+- **Power Query** untuk transformasi dan pembentukan tabel dimensi.
+- **Power BI Desktop** untuk pemodelan dan visualisasi, dengan model bintang sederhana: satu tabel dimensi kabupaten/kota dan dua tabel fakta (Dana Desa dan kemiskinan).
+- **DAX** untuk measure total pagu, total realisasi, persentase realisasi, rata-rata kemiskinan, dan format tampilan kartu KPI.
+
+## Isi Repo
+
+- `Dana_Desa_Jabar_2024.pbix` — file dashboard Power BI, buka dengan Power BI Desktop.
+- `Dana_Desa_Jabar_2024.pdf` — ekspor PDF tiga halaman dashboard.
+- `Dana_Desa_Jabar_2024-2.xlsx` — data gabungan Dana Desa dan kemiskinan 19 kabupaten/kota.
+- `screenshots/` — tangkapan layar tiga halaman dashboard.
+
+## Keterbatasan
+
+- Analisis berada pada level kabupaten/kota, bukan level desa, sehingga ketimpangan antar desa di dalam satu kabupaten tidak terlihat.
+- Data hanya mencakup tahun 2024, jadi hubungan dana dan kemiskinan yang ditampilkan bersifat potret satu tahun, bukan bukti sebab akibat.
+- Rata-rata kemiskinan dihitung sebagai rata-rata sederhana antar wilayah, bukan rata-rata tertimbang jumlah penduduk.
